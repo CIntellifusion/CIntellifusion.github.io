@@ -26,7 +26,7 @@ You could find me through `wuhaoyu556@connect.hku.hk`.
 - *2025.02.26*: &nbsp;🎉🎉 VideoDPO was accepted by CVPR2025!
 - *2024.12.19*: &nbsp;🎉🎉 We make the [VideoDPO](https://videodpo.github.io) paper and code public!
 - *2024.11.01*: &nbsp;🎉🎉 We make the [VideoTuna](https://github.com/VideoVerses/VideoTuna) V0.1.0 public!
-- *2023.07*: &nbsp;🎉🎉 Emotalk is accepted by ICCV23.
+- *2023.07*: &nbsp;🎉🎉 [EmoTalk](https://ziqiaopeng.github.io/emotalk/) is accepted by ICCV23.
 
 # 📝 Publications 
 
@@ -96,12 +96,15 @@ Ziqiao Peng, **Haoyu Wu**, Zhenbo Song, Hao Xu, Xiangyu Zhu, Hongyan Liu, Jun He
 
 
 
+<!--
 - [[preprint] VGG-Tex: A Vivid Geometry-Guided Facial Texture Estimation Model for High Fidelity Monocular 3D Face Reconstruction](https://arxiv.org/abs/2409.09740)
     **Haoyu Wu**, Ziqiao Peng, Xukun Zhou, Yunfei Cheng, Jun He, Hongyan Liu, Zhaoxin Fan
+-->
 
 # 📖 Educations
-- *2021.09 - 2025.07*, Undergraduate student at Renmin University of China, Beijing, China.
+- *2026.03 - present*, PhD student at The University of Hong Kong (HKU), Hong Kong, China.
 - *2024.07 - 2025.01*, Visiting student supervised by Prof. Qifeng Chen at HKUST, Hong Kong, China.
+- *2021.09 - 2025.07*, Undergraduate student at Renmin University of China, Beijing, China.
 
 # 💻 Internships
 
@@ -114,6 +117,9 @@ Ziqiao Peng, **Haoyu Wu**, Zhenbo Song, Hao Xu, Xiangyu Zhu, Hongyan Liu, Jun He
 # 💬 Invited Talks
 - *2023.01*, "Introduction to Linux" of ”Missing Classes” series in RUC Computer Association
 - *2023.08*, AITIME Debate about 3D digital human development \| [\[video\]](https://www.bilibili.com/video/BV1Xh4y1F7Ec/)
+- *2025.07*, Tech Talk at Microsoft Research Asia.
 
+<!--
 # 🎖 Honors and Awards
 - *2022.11* The Chinese Mathematical Competition,First Prize
+-->
