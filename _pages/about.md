@@ -9,7 +9,7 @@ redirect_from:
 ---
 
 <span class='anchor' id='about-me'></span>
-I am a Ph.D. student at HKU supervised by [Prof. Xihui Liu](https://xh-liu.github.io/). Prior to that, I received my Bachelor's degree from Renmin University of China, where I worked under the supervision of Prof. Jun He from Renmin University of China and Prof. Hongyan Liu from Tsinghua University. During my visit to HKUST, I was fortunate to be advised by Prof. Qifeng Chen, focusing on video generation. After that, I was an intern at MSRA, working with Dr. Junliang Guo and Tianyu He focusing on video generation and world simulator.
+I'm a first-year PhD student at HKU, supervised by [Prof. Xihui Liu](https://xh-liu.github.io/). I received my bachelor's degree from Renmin University of China (RUC), where I worked with Prof. Jun He at RUC and Prof. Hongyan Liu at Tsinghua University. Before joining HKU, I interned at Microsoft Research Asia (MSRA), working with Dr. Junliang Guo and Tianyu He on video generation and world simulation. Previously, I was a visiting student at HKUST, where I worked on video generation under the supervision of Prof. Qifeng Chen.
 
 My research interests lie in building video world models. I am specifically interested in build interactive, real-time, and consistent video generation models that can serve as world simulators.
 
