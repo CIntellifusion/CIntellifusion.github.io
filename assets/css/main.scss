@@ -111,3 +111,36 @@ h1:before, .anchor:before {
 .author__scholar-link .ai {
     color: $link-color;
 }
+
+.page--standalone {
+    @include clearfix;
+    float: none;
+    width: 100%;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.personal-story {
+    max-width: 48rem;
+    font-size: 16px;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+
+    h1 {
+        font-size: 1.6em;
+        line-height: 1.4;
+    }
+
+    p {
+        margin-bottom: 1.2em;
+    }
+
+    .personal-story__back {
+        margin-top: 2em;
+        padding-top: 1em;
+        border-top: 1px solid $border-color;
+    }
+}

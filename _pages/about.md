@@ -17,6 +17,10 @@ I am a highly self-motivated student with a deep passion for research and coding
 
 You could find me through `wuhaoyu556@connect.hku.hk`.
 
+# Blogs
+
+- <a href="{{ '/something-you-might-be-interested-in-me/' | relative_url }}" target="_self">Something You Might Be Interested in Me</a>
+
 # 🔥 News
 - *2026.10.06*: &nbsp;🎉🎉 We release [Recursive Game Creator](https://imbaldy.github.io/recursive-game-creator/), an experience-oriented harness for recursive game development!
 - *2026.06.04*: &nbsp;🎉🎉 [MultiWorld](https://multi-world.github.io/) is awarded as Best Paper Award in [CVPR SCI-MARS Workshop](https://mars-eai.github.io/CVPR-SCI-MARS-Webpage/#call-for-papers)!
