@@ -1,3 +1,7 @@
 <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
 
 {% include analytics.html %}
+
+{% if site.visitor_counter.enabled and page.visitor_counter %}
+<script defer src="{{ '/assets/js/visitor-counter.js' | relative_url }}" data-counter-source="{{ site.visitor_counter.script_url | escape }}" data-counter-host="{{ site.visitor_counter.production_host | escape }}"></script>
+{% endif %}

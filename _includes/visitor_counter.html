@@ -1,0 +1,7 @@
+{% if site.visitor_counter.enabled %}
+{% if page.visitor_counter == 'site' %}
+<p class="visitor-counter-row"><span class="visitor-counter" title="全站累计访客数（UV，按不蒜子统计口径）"><span class="visitor-counter__label">Visitors</span><span class="visitor-counter__value" id="busuanzi_value_site_uv">—</span></span></p>
+{% elsif page.visitor_counter == 'page' %}
+<p class="visitor-counter-row"><span class="visitor-counter" title="本篇累计浏览量（PV，重复访问也计数）"><span class="visitor-counter__label">Views</span><span class="visitor-counter__value" id="busuanzi_value_page_pv">—</span></span></p>
+{% endif %}
+{% endif %}

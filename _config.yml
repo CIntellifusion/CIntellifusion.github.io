@@ -10,6 +10,12 @@ title                    : "Haoyu Wu's Homepage"
 description              : "Research is entertainment."
 repository               : "CIntellifusion/CIntellifusion.github.io"
 
+# Visitor badges: count only the public site, keeping local previews out of stats.
+visitor_counter:
+  enabled: true
+  production_host: "cintellifusion.github.io"
+  script_url: "https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"
+
 # google analytics
 google_analytics_id      :  # get google_analytics_id from https://analytics.google.com/analytics/
 

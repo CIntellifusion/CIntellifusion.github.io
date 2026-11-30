@@ -3,6 +3,7 @@ permalink: /
 title: ""
 excerpt: ""
 author_profile: true
+visitor_counter: site
 redirect_from: 
   - /about/
   - /about.html
@@ -16,6 +17,8 @@ My research interests lie in building video world models. I am specifically inte
 I am a highly self-motivated student with a deep passion for research and coding. I am eager to work on a series of influential projects to advance video generation as a foundation for world simulators.
 
 You could find me through `wuhaoyu556@connect.hku.hk`.
+
+{% include visitor_counter.html %}
 
 # Blogs
 

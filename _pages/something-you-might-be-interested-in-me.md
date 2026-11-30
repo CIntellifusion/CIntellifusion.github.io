@@ -4,11 +4,14 @@ title: "Something You Might Be Interested in Me"
 excerpt: ""
 lang: zh-CN
 author_profile: false
+visitor_counter: page
 ---
 
 <div class="personal-story" markdown="1">
 
 # Something You Might Be Interested in Me
+
+{% include visitor_counter.html %}
 
 21年9月我进入人大西语系学习。我很快对日复一日的听说读写产生厌倦。 同时我又对机器翻译和认知语言学产生了一些兴趣。 在理解了机器翻译问题的基本形式之后， 我确信翻译问题是可解的而且接近解决。 因此，我开始学习编程、数学和机器学习。 22年底，我看到ChatGPT的对话能力之后，我的判断是: 一切可以被量化的翻译都会被解决。 翻译和以翻译技能为基础的工作最终都会被机器取代。 我又花了一段时间体验不同专业课程，并最终选择了一条最艰难但最本质的路\-\-\-\-做计算机&人工智能相关的研究。 当时的我做出的关键判断是LLM最终会解决翻译问题，而不是无论机器会怎么发展都会有翻译的岗位。 尽管如此，当时我局限的认为视觉生成会是LLM很难兼并的领域。
 

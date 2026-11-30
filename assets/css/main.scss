@@ -112,6 +112,29 @@ h1:before, .anchor:before {
     color: $link-color;
 }
 
+.visitor-counter {
+    display: inline-flex;
+    overflow: hidden;
+    border-radius: 3px;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    vertical-align: middle;
+
+    .visitor-counter__label {
+        padding: 2px 8px;
+        background: $dark-gray;
+    }
+
+    .visitor-counter__value {
+        min-width: 2.5em;
+        padding: 2px 8px;
+        background: $link-color;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
 .page--standalone {
     @include clearfix;
     float: none;
