@@ -25,6 +25,7 @@ You could find me through `wuhaoyu556@connect.hku.hk`.
 - <a href="{{ '/something-you-might-be-interested-in-me/' | relative_url }}" target="_self">Something You Might Be Interested in Me</a>
 
 # 🔥 News
+- *2026.12.03*: &nbsp;🎉🎉 We release [Native Autoregressive Few-step Video Diffusion Model (NAR)](https://native-ar-video.github.io/), a native autoregressive video pipeline from pretraining to few-step distillation!
 - *2026.10.06*: &nbsp;🎉🎉 We release [Recursive Game Creator](https://imbaldy.github.io/recursive-game-creator/), an experience-oriented harness for recursive game development!
 - *2026.06.04*: &nbsp;🎉🎉 [MultiWorld](https://multi-world.github.io/) is awarded as Best Paper Award in [CVPR SCI-MARS Workshop](https://mars-eai.github.io/CVPR-SCI-MARS-Webpage/#call-for-papers)!
 - *2026.01.26*: &nbsp;🎉🎉 [Geometry Forcing](https://geometryforcing.github.io/) is accepted to [ICLR26](https://iclr.cc/)!
@@ -36,6 +37,19 @@ You could find me through `wuhaoyu556@connect.hku.hk`.
 - *2023.07*: &nbsp;🎉🎉 [EmoTalk](https://ziqiaopeng.github.io/emotalk/) is accepted by ICCV23.
 
 # 📝 Publications 
+
+<!-- native autoregressive video -->
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv</div><img src='images/native_ar_video.png' alt="NAR first figure showing autoregressive video modeling analysis and VBench text-to-video evaluation" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[Native Autoregressive Few-step Video Diffusion Model](https://native-ar-video.github.io/)
+
+**Haoyu Wu**, Weiyang Jin, Sijin Chen, Jun-hao Zhuang, Yaowei Li, Zihan Su, Songchun Zhang, Yuming Li, Zeyue Xue, Xihui Liu
+
+[**Project**](https://native-ar-video.github.io/) [**Code**](https://github.com/CIntellifusion/Native-AR-Video) · Paper coming soon
+- We present NAR, a complete native autoregressive video pipeline from pretraining to few-step distillation. An independent KV-cache writer, Decoupled Muon, and Causal Score Distillation enable high-quality, few-step generation without bidirectional video pretraining.
+</div>
+</div>
 
 <!-- recursive game creator -->
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">Preprint 2026</div><img src='images/recursive_game_creator.png' alt="Recursive Game Creator workflow connecting Designer, Builder, Player, and Reviewer" width="100%"></div></div>
