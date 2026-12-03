@@ -46,7 +46,7 @@ You could find me through `wuhaoyu556@connect.hku.hk`.
 
 **Haoyu Wu**, Weiyang Jin, Sijin Chen, Jun-hao Zhuang, Yaowei Li, Zihan Su, Songchun Zhang, Yuming Li, Zeyue Xue, Xihui Liu
 
-[**Paper**](https://arxiv.org/abs/2612.04334) [**Project**](https://native-ar-video.github.io/) [**Code**](https://github.com/CIntellifusion/Native-AR-Video)
+[**Paper**](https://arxiv.org/abs/2612.04334) [**Project**](https://native-ar-video.github.io/) [**Code**](https://github.com/CIntellifusion/Native-AR-Video) [**HF Papers**](https://huggingface.co/papers/2612.04334)
 - We present NAR, a complete native autoregressive video pipeline from pretraining to few-step distillation. An independent KV-cache writer, Decoupled Muon, and Causal Score Distillation enable high-quality, few-step generation without bidirectional video pretraining.
 </div>
 </div>
