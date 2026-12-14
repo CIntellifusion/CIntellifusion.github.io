@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d15">
+<title>Lightweight CFD for an F1 Wind Tunnel.</title>
+<meta name="description" content="Explore a 3D F1 flow field and inspect the matched serial and parallel timings of our C++17 finite-volume solver.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="meta.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v12h5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9Z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M9 9 6 6l3-3M6 6h6c5 0 10 2 10 5s-5 5-10 5S2 14 2 11c0-.8.3-1.5 1.1-2.2M9 19l3-3-3-3"/></symbol>
+ <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 8h9a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+</svg>
+<header id="mast"><div class="wrap bar">
+ <a class="wordmark" href="#tunnel"><img src="mark.svg" alt="" width="42" height="28">Lightweight CFD</a>
+ <nav id="nav" aria-label="Sections">
+  <a href="#tunnel" data-en="Wind tunnel" aria-current="location">交互风洞</a>
+  <a href="#speed" data-en="Speed">模拟速度</a>
+  <a href="#method" data-en="Method">实现方案</a>
+  <a href="#references">References</a>
+  <a href="#cite">Bib</a>
+ </nav>
+ <div class="actions">
+   <button id="lang" aria-label="English"><svg><use href="#i-globe"/></svg><span>EN</span></button>
+   <a class="repository" href="https://github.com/CIntellifusion/F1-CFD" target="_blank" rel="noopener noreferrer"><svg><use href="#i-code"/></svg><span>GitHub</span></a>
+   <button id="menu" aria-controls="nav" aria-label="Menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+ </div>
+</div></header>
+<main>
+<section id="tunnel" aria-labelledby="title">
+ <div id="dock">
+  <div id="stage">
+   <canvas id="screen" tabindex="0" aria-label="3D · F1 CFD"></canvas>
+   <output id="probe" hidden></output>
+   <div id="scene-controls">
+    <button id="pause" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+    <button id="reset" aria-label="复位"><svg><use href="#i-reset"/></svg></button>
+    <button id="expand" aria-label="展开风洞"><svg><use href="#i-full"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div class="wrap hero">
+  <div class="intro">
+   <div class="kicker">INTERACTIVE CFD <span>/</span> V3</div>
+   <h1 id="title">Lightweight CFD <span>for an F1 Wind Tunnel.</span></h1>
+   <div class="gain">
+    <b>2.26×</b>
+    <div><strong data-en="Parallel speedup on M1 Pro">M1 Pro 并行加速比</strong>
+    <small data-en="240 steps · 8.14 s → 3.61 s">240 步短算例 · 8.14 s → 3.61 s</small></div>
+   </div>
+   <div class="launch">
+    <button id="explore" class="button"><span data-en="Explore in 3D">进入交互风洞</span><svg><use href="#i-open"/></svg></button>
+    <a class="how" href="#speed"><span data-en="Test details">计时方法</span> ↓</a>
+   </div>
+  </div>
+  <div class="speed"><div><svg><use href="#i-wind"/></svg><b>180</b> km/h</div><small>50 m/s &nbsp; / &nbsp; 0° YAW</small></div>
+  <div class="hint"><svg><use href="#i-rotate"/></svg><span data-en="Drag to rotate">拖动旋转视角</span></div>
+  <div class="scale hero-scale"><div><span data-en="Flow speed">流速</span> <small>m/s</small></div><i></i><div class="ticks">0<span>20</span><span>40</span><span>60</span>80+</div></div>
+  <p id="status" role="status"></p>
+ </div>
+</section>
+<article class="story">
+ <section id="speed">
+  <div class="kicker">01 &nbsp; / &nbsp; PERFORMANCE</div>
+  <h2 data-en="Parallel execution cut runtime by 55.7%">并行计算让耗时缩短了 55.7%</h2>
+  <p data-en="We split the grid into slices. The CPU can work on independent slices at the same time, then synchronize before the next operation. We ran V3 three times per mode on an 8-core Apple M1 Pro. Median runtime fell from 8.14 s to 3.61 s.">我们把网格沿横向切成薄层，让多个 CPU 核心同时处理互不依赖的层，每轮结束时同步。在 8 核 Apple M1 Pro 上，同一套 V3 求解器以串行和并行模式各运行三次，中位耗时从 8.14 秒降到 3.61 秒。</p>
+  <figure class="timing">
+   <div class="run"><span data-en="Serial">串行</span><i></i><b>8.14 s</b></div>
+   <div class="run"><span data-en="Parallel">并行</span><i style="--length:44.306%"></i><b>3.61 s</b></div>
+   <figcaption data-en="V3 · 264 × 60 × 120 · 240 steps · 50 m/s · median wall time">V3　·　264 × 60 × 120　·　240 步　·　50 m/s　·　实际耗时中位数</figcaption>
+  </figure>
+  <p data-en="This short run covers 0.0768 s of flow. All six runs produced identical field files. We timed startup, the solve and file output, excluding compilation and compression. A separate 2,700-step run on the larger grid shown above took about 165 s in parallel, including compression.">短算例模拟了 0.0768 秒的气流，六次计算输出的流场文件逐字节相同。计时包括初始化、求解和写盘，不含编译与压缩。上方交互风洞使用更大的网格。单独运行一次 2,700 步的并行计算，连同流场压缩共用时约 165 秒。</p>
+ </section>
+ <section id="method">
+  <div class="kicker">02 &nbsp; / &nbsp; METHOD</div>
+  <h2 data-en="From the front wing to the wake">从前翼到尾流</h2>
+  <p data-en="We put a simplified single-seater in a virtual wind tunnel at 50 m/s. The floor moves with the freestream, the wheels stay fixed and a symmetry plane halves the computational domain. The full grid is 528 × 120 × 240 with 26.67 mm cells.">我们把一辆简化的单座赛车放进来流速度为 50 m/s 的风洞。地面随来流移动，车轮固定。完整网格为 528 × 120 × 240，间距 26.67 mm，利用左右对称性只计算半个风洞。</p>
+  <h3 data-en="Predict velocity and apply wall stress">预测速度，计算壁面应力</h3>
+  <p data-en="Our staggered finite-volume solver in C++17 stores pressure at cell centers and velocities on faces. Each step predicts momentum from neighboring fluxes. At the body and moving road, we integrate the Werner–Wengle wall law over the first cell to estimate shear from the local slip velocity.">我们用 C++17 实现了交错网格有限体积法。压力放在单元中心，速度放在网格面上。每一步先用相邻面的动量通量预测速度。在车身和移动地面附近，我们对第一层网格积分 Werner–Wengle 壁面律，用气流相对壁面的切向速度估算剪切力。</p>
+  <h3 data-en="Correct the flow on multiple grids">在多层网格上校正流量</h3>
+  <p data-en="The predicted flow can leave a cell with more air coming in than going out. A multigrid pressure solve handles long-range errors on coarse grids, then smooths local errors on finer grids. We use the pressure gradient to correct the face velocities.">预测后，单元流入和流出的空气量可能不一致。我们用多重网格求解压力方程，在粗网格上消除大范围的误差，再回到细网格，重点平滑车身附近的残差。最后用压力梯度校正面速度。</p>
+  <figure class="field-note">
+   <div><b>26.32 <small>m/s</small></b><span data-en="1 m behind the car">车后 1 m</span></div>
+   <div><b>36.58 <small>m/s</small></b><span data-en="3 m behind the car">车后 3 m</span></div>
+   <figcaption data-en="Mean streamwise velocity over a 2 × 1 m window at t = 0.432 s">末帧 t = 0.432 s，宽 2 m、高 1 m 窗口内的平均轴向速度</figcaption>
+  </figure>
+  <p data-en="At 3 m downstream the wake has recovered some speed, but still trails the 50 m/s freestream. The moving tracers follow one solved snapshot. In the interactive view, choose Wake and move the plane to sample other distances.">车后 3 m 处的气流已恢复部分速度，仍低于 50 m/s 的来流。动画中的粒子沿同一时刻的速度场运动。进入风洞，选择「尾流截面」并移动滑杆，就能查看不同距离的读数。</p>
+  <h3 data-en="A check against wind-tunnel measurements">与真实风洞测量对照</h3>
+  <p data-en="For an independent check we used the Ahmed Body at 40 m/s. Each case compares mean streamwise velocity at 2,520 points in three wake planes. At 25° and 10 mm spacing, the computed drag coefficient exceeds the measured value by 49.3%. These results cannot establish full-scale F1 accuracy.">我们另用 40 m/s 来流下的 Ahmed 标准车体做验证。每组对比三个截面共 2,520 个测点的时均轴向速度。在 25° 斜背、10 mm 网格下，计算阻力系数比实测高 49.3%。这项验证无法确定 F1 实车的预测精度。</p>
+  <table>
+   <caption data-en="Ahmed Body · wind-tunnel measurements versus V3">Ahmed Body · 实测与 V3 对照</caption>
+   <thead><tr><th data-en="Slant / Grid">斜背角 / 网格</th><th data-en="Measured Cᴅ">实测 Cᴅ</th><th>V3 Cᴅ</th><th data-en="U RMSE (m/s)">速度 RMSE (m/s)</th></tr></thead>
+   <tbody><tr><td>25° / 10 mm</td><td>0.299</td><td>0.44635</td><td>11.03</td></tr>
+<tr><td>25° / 12 mm</td><td>0.299</td><td>0.47804</td><td>10.91</td></tr>
+<tr><td>25° / 15 mm</td><td>0.299</td><td>0.52508</td><td>9.49</td></tr>
+<tr><td>35° / 15 mm</td><td>0.279</td><td>0.52466</td><td>5.40</td></tr></tbody>
+  </table>
+ </section>
+ <section id="references">
+  <h2>References</h2>
+  <ol class="references">
+   <li><a href="https://doi.org/10.1016/S0021-9991(03)00126-8">Symmetry-preserving discretization of turbulent flow</a><small>Verstappen &amp; Veldman · Journal of Computational Physics, 2003 · Eq. 43</small></li>
+   <li><a href="https://doi.org/10.1002/nla.2518">Optimal polynomial smoothers for multigrid V-cycles</a><small>James Lottes · Numerical Linear Algebra with Applications, 2023</small></li>
+   <li><a href="https://doi.org/10.1007/978-3-642-77674-8_12">Large-Eddy Simulation of Turbulent Flow Over and Around a Cube in a Plate Channel</a><small>Werner &amp; Wengle · Turbulent Shear Flows 8, 1993</small></li>
+   <li><a href="https://doi.org/10.4271/2003-01-0656">Flow and Turbulence Structure in the Wake of a Simplified Car Model</a><small>Lienhart &amp; Becker · SAE Technical Paper 2003-01-0656, 2003</small></li>
+   <li><a href="https://www.akademiabaru.com/submit/index.php/cfdl/article/download/3333/2364/15357#page=5">Experiments and numerical simulations on the aerodynamics of the Ahmed body</a><small>Meile et al. · CFD Letters, 2011 · Fig. 4</small></li>
+   <li><a href="https://github.com/OpenFOAM/OpenFOAM-13">OpenFOAM-13</a><small>OpenFOAM · GitHub</small></li>
+   <li><a href="https://github.com/mrdoob/three.js">three.js</a><small>mrdoob · GitHub</small></li>
+  </ol>
+ </section>
+ <section id="cite">
+  <div class="bib-heading">
+   <h2>Bib</h2>
+   <button id="copy"><svg><use href="#i-copy"/></svg><span data-en="Copy">复制</span></button>
+  </div>
+  <pre class="citation"><code id="bib">@misc{cintellifusion2026lightweight,
+  author = {{CIntellifusion}},
+  title  = {Lightweight {CFD} for an {F1} Wind Tunnel.},
+  year   = {2026},
+  note   = {Project, version 3},
+  url    = {https://github.com/CIntellifusion/F1-CFD}
+}</code></pre>
+  <p role="status" id="copy-result"></p>
+ </section>
+</article>
+</main>
+<footer class="wrap">
+ <a href="https://github.com/CIntellifusion/F1-CFD" target="_blank" rel="noopener noreferrer">CIntellifusion / F1-CFD ↗</a>
+ <a href="credits.txt" data-en="Credits">第三方许可</a>
+ <a href="#tunnel" data-en="Back to top ↑">回到顶部 ↑</a>
+</footer>
+<dialog id="studio" aria-label="F1 Wind Tunnel">
+ <div class="overlay-head"><strong>Lightweight CFD</strong><span>V3 &nbsp; / &nbsp; 180 km/h</span><button class="exit" aria-label="Close (Esc)"><svg><use href="#i-close"/></svg></button></div>
+ <div id="mount"></div>
+ <div id="settings">
+  <div id="fields"><button data-field="0" aria-pressed="true" data-en="Speed">流速</button><button data-field="1" aria-pressed="false" data-en="Pressure">静压</button></div>
+  <label for="slice"><span id="slice-name"></span><output id="slice-value"></output></label><input id="slice" type="range">
+ </div>
+ <div class="scale" id="field-scale"><div id="field-label"></div><i></i><div class="ticks"></div></div>
+ <div id="reading"><strong id="mode-title"></strong><p id="mode-note"></p></div>
+ <div id="modes">
+  <button data-mode="0" aria-pressed="true" data-en="Streamlines">三维流线</button>
+  <button data-mode="1" aria-pressed="false" data-en="Plan">水平剖面</button>
+  <button data-mode="2" aria-pressed="false" data-en="Side">纵向剖面</button>
+  <button data-mode="3" aria-pressed="false" data-en="Wake">尾流截面</button>
+  <button id="rate" aria-label="Tracer speed">0.05×</button>
+  <button id="about" aria-label="Info">ⓘ</button>
+ </div>
+</dialog>
+<dialog id="info" aria-label="CFD">
+ <button class="exit" aria-label="Close (Esc)"><svg><use href="#i-close"/></svg></button>
+ <h3 data-en="About the simulation">试验设置</h3>
+ <p>528 × 120 × 240　·　26.67 mm　·　50 m/s</p>
+ <p data-en="The simplified model uses fixed wheels, a moving ground and a symmetry plane. Tracers follow the final velocity field at 0.432 s. The display is not a recording of transient turbulence.">简化车体，固定车轮，移动地面，对称半域。示踪粒子沿 0.432 s 的末帧速度场运动，无法展示涡随时间的演变。</p>
+ <p data-en="Drag to orbit, scroll to zoom, R to reset, Space to pause. Point at a slice for speed and pressure relative to the outlet. Coordinates are in metres.">拖动旋转，滚轮缩放，R 复位，空格暂停。指向截面可读取流速、相对出口静压和坐标（m）。</p>
+</dialog>
+</body>
+</html>
