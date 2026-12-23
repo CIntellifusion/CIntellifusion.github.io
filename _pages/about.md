@@ -25,6 +25,7 @@ You could find me through `wuhaoyu556@connect.hku.hk`.
 - <a href="{{ '/something-you-might-be-interested-in-me/' | relative_url }}" target="_self">Something You Might Be Interested in Me</a>
 
 # 🔥 News
+- *2026.12.23*: &nbsp;🎉🎉 Our proposal for the 2nd Workshop on Video World Models has been accepted for [CVPR 2027](https://cvpr.thecvf.com/Conferences/2027)! Website coming soon.
 - *2026.12.03*: &nbsp;🎉🎉 We release [Native Autoregressive Few-step Video Diffusion Model (NAR)](https://native-ar-video.github.io/), a native autoregressive video pipeline from pretraining to few-step distillation! [Paper](https://arxiv.org/abs/2612.04334).
 - *2026.10.06*: &nbsp;🎉🎉 We release [Recursive Game Creator](https://imbaldy.github.io/recursive-game-creator/), an experience-oriented harness for recursive game development!
 - *2026.06.04*: &nbsp;🎉🎉 [MultiWorld](https://multi-world.github.io/) is awarded as Best Paper Award in [CVPR SCI-MARS Workshop](https://mars-eai.github.io/CVPR-SCI-MARS-Webpage/#call-for-papers)!
